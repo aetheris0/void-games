@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOID</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Noto Sans', sans-serif;
+    color: white;
+    overflow-x: hidden;
+    background: #0b0015;
+}
+
+/* Animated Gradient Background */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 30%, #2a0055, transparent),
+                radial-gradient(circle at 70% 70%, #4b0082, transparent),
+                black;
+    animation: move 20s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes move {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(-10%, -10%); }
+}
+
+header {
+    text-align: center;
+    padding: 40px;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+/* Top Buttons */
+.top-buttons {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.top-buttons button, .top-buttons a {
+    margin: 5px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.top-buttons button:hover, .top-buttons a:hover {
+    background: #8000ff;
+}
+
+/* Search */
+.search {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.search input {
+    width: 300px;
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+/* Categories */
+.categories {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.categories button {
+    margin: 5px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.categories button:hover {
+    background: #8000ff;
+}
+
+/* Grid */
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 30px;
+    padding: 40px;
+}
+
+.card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.4s;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(128,0,255,0.5);
+}
+
+.card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.card-title {
+    padding: 15px;
+    font-weight: 600;
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header>VOID</header>
+
+<!-- Top Buttons -->
+<div class="top-buttons">
+    <button onclick="window.location.href='soundboard.html'">Soundboard</button>
+    <a href="https://https://discord.gg/6FE6hkss3S" target="_blank">Join Discord</a>
+</div>
+
+<!-- Search -->
+<div class="search">
+    <input type="text" id="searchInput" placeholder="Search games...">
+</div>
+
+<!-- Categories -->
+<div class="categories">
+    <button onclick="filterCategory('All')">All</button>
+    <button onclick="filterCategory('Action')">Action</button>
+    <button onclick="filterCategory('Racing')">Racing</button>
+    <button onclick="filterCategory('Simulator')">Simulator</button>
+    <button onclick="filterCategory('Horror')">Horror</button>
+    <button onclick="filterCategory('Multiplayer')">Multiplayer</button>
+    <button onclick="filterCategory('Puzzle')">Puzzle</button>
+    <button onclick="filterCategory('Sports')">Sports</button>
+</div>
+
+<!-- Game Grid -->
+<div class="games" id="gamesContainer"></div>
+
+<script>
+const games = [
+{title:"1v1.lol",cat:"Multiplayer"},
+{title:"Arc",cat:"Puzzle"},
+{title:"Baseball Bros",cat:"Sports"},
+{title:"Basket Bros",cat:"Sports"},
+{title:"Car Simulator",cat:"Racing"},
+{title:"Cart Ride",cat:"Simulator"},
+{title:"Catch and Feed a Brainrot",cat:"Simulator"},
+{title:"Chicken Turn the Road",cat:"Multiplayer"},
+{title:"Crazy Cars",cat:"Racing"},
+{title:"CS 1.6",cat:"Action"},
+{title:"Deathspin",cat:"Action"},
+{title:"Doblox",cat:"Simulator"},
+{title:"Dodging.io",cat:"Multiplayer"},
+{title:"Drift RU",cat:"Racing"},
+{title:"Eaglercraft 1.12",cat:"Multiplayer"},
+{title:"Eaglercraft 1.8 + Wurst Client",cat:"Multiplayer"},
+{title:"Eat Blobs Simulator",cat:"Simulator"},
+{title:"Geometry Dash Robot",cat:"Puzzle"},
+{title:"GDash Wave",cat:"Puzzle"},
+{title:"Granny",cat:"Horror"},
+{title:"Granny 2",cat:"Horror"},
+{title:"Gunspin",cat:"Action"},
+{title:"Highway Racer",cat:"Racing"},
+{title:"Mad Stick",cat:"Action"},
+{title:"Map Simulator",cat:"Simulator"},
+{title:"Moto X3M",cat:"Racing"},
+{title:"Moto X3M Winter",cat:"Racing"},
+{title:"Obby Snowboard",cat:"Racing"},
+{title:"Paper.io 2",cat:"Multiplayer"},
+{title:"Paint Simulator",cat:"Simulator"},
+{title:"Robby Blox",cat:"Simulator"},
+{title:"Robbie Tycoon",cat:"Simulator"},
+{title:"School Stories Teacher Simulator",cat:"Simulator"},
+{title:"Secret Mine Clicker",cat:"Simulator"},
+{title:"Sky Race 3D",cat:"Racing"},
+{title:"Snow Rider 3D",cat:"Racing"},
+{title:"Spiral Roll",cat:"Puzzle"},
+{title:"Squid Playground",cat:"Action"},
+{title:"Steal a Brainrot",cat:"Simulator"},
+{title:"Steal a Brainrot 2",cat:"Simulator"},
+{title:"Steal a Brainrot Duels",cat:"Simulator"},
+{title:"Stick War",cat:"Action"},
+{title:"Survival Race",cat:"Action"},
+{title:"Time Shooter 3 S.W.A.T",cat:"Action"},
+{title:"Trade and Grow a Brainrot",cat:"Simulator"},
+{title:"Troll Tower",cat:"Puzzle"},
+{title:"Vex 6",cat:"Action"}
+];
+
+// Alphabetical
+games.sort((a,b)=>a.title.localeCompare(b.title));
+
+const container = document.getElementById("gamesContainer");
+
+function displayGames(list){
+container.innerHTML="";
+list.forEach(g=>{
+let card=document.createElement("div");
+card.className="card";
+card.innerHTML=`
+<img src="https://via.placeholder.com/300x200/1a0033/ffffff?text=${encodeURIComponent(g.title)}">
+<div class="card-title">${g.title}</div>
+`;
+card.onclick=()=>window.location.href="games/"+g.title.replace(/[^a-zA-Z0-9]/g,"")+".html";
+container.appendChild(card);
+});
+}
+
+function filterCategory(cat){
+if(cat==="All"){displayGames(games);}
+else{displayGames(games.filter(g=>g.cat===cat));}
+}
+
+document.getElementById("searchInput").addEventListener("input",function(){
+let val=this.value.toLowerCase();
+displayGames(games.filter(g=>g.title.toLowerCase().includes(val)));
+});
+
+displayGames(games);
+</script>
+
+</body>
+</html>
